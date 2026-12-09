@@ -1,28 +1,22 @@
-"""Late Again: The One-Line Excuse-Off (Akun 1).
+#!/usr/bin/env python3
+"""Late Again: The One-Line Excuse-Off.
 
-One sentence, 107 characters, inside the 1-140 gate. The joke turns
-the alarm clock from a passive device into an active witness: nine
-snoozes establish a believable lazy morning, then the tenth ring
-flips the roles and the alarm threatens to report the sleeper to
-the boss. Specific numbers plus a quoted threat keep it concrete
-instead of generic.
+Writes one funny, still-believable excuse for arriving late:
+an alarm that gives up on its owner and threatens to tell the boss.
 """
 
 import os
 
-EXCUSE = (
-    "I snoozed my alarm 9 times this morning, and on the 10th ring "
-    "it said, 'That's it \u2014 I'm telling your boss.'"
-)
+ENTRY = "I snoozed my alarm 9 times this morning, and on the 10th ring it said, 'That's it — I'm telling your boss.'"
+# The twist: the alarm, not the sleeper, files the complaint.
 
 
 def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    entry_path = os.path.join(output_dir, "entry.txt")
-    with open(entry_path, "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE)
-    os.chmod(entry_path, 0o644)
+    os.makedirs("/output", exist_ok=True)
+    path = os.path.join("/output", "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
